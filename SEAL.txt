@@ -1,0 +1,4 @@
+package_dir=refiner_pilot/versions/method_v1_0_paper
+tarball=refiner_pilot/versions/method_v1_0_paper/paper_method_v1_0_SEALED.tar.gz
+8a5b76d0acccc28b58a7ac4296c4fffbf9656b6fb5d0b4298f7c69f10673c674  paper_method_v1_0_SEALED.tar.gz
+retained_at=2026-12-06T13:58:25Z

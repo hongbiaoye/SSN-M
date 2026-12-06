@@ -1,0 +1,83 @@
+{
+  "retrieval": {
+    "R@1": 0.10590631514787674,
+    "R@5": 0.26272913813591003,
+    "R@10": 0.36761710047721863,
+    "gallery_size": 982,
+    "similarity": "cosine on flattened [256*1024] CLIP-aligned tokens vs locked target.npy image tokens",
+    "direction": "brain_pred → image_target gallery (diagonal = correct image)"
+  },
+  "language": {
+    "correct": {
+      "mcq_acc": 0.90020366598778,
+      "mcq_n": 982,
+      "mcq_person_acc": 1.0,
+      "mcq_nonperson_acc": 0.862937062937063,
+      "subject_acc": 0.5020366598778004,
+      "subject_n": 982,
+      "list_macro_p": 0.23898671762724716,
+      "list_macro_r": 0.5399015614392397,
+      "list_macro_f1": 0.3084229574121152,
+      "list_micro_p": 0.20848056537102475,
+      "list_micro_r": 0.4968421052631579,
+      "list_micro_f1": 0.2937149968886123,
+      "caption_obj_recall": 0.35406483367277664,
+      "caption_metrics": {
+        "Bleu_1": 0.5637011179327015,
+        "Bleu_2": 0.36538097281686865,
+        "Bleu_3": 0.23177975693737446,
+        "Bleu_4": 0.14705374324760995,
+        "ROUGE_L": 0.4126507753541555,
+        "CIDEr": 0.43532541645609346,
+        "METEOR": 0.1683454567923673,
+        "SPICE": 0.0859872586659963,
+        "n": 982
+      },
+      "n_images_scored": 982
+    },
+    "shuffled": {
+      "mcq_acc": 0.5112016293279023,
+      "mcq_n": 982,
+      "mcq_person_acc": 0.9101123595505618,
+      "mcq_nonperson_acc": 0.3622377622377622,
+      "subject_acc": 0.14765784114052954,
+      "subject_n": 982,
+      "list_macro_p": 0.09651431392775588,
+      "list_macro_r": 0.18127970128988458,
+      "list_macro_f1": 0.11462457679960976,
+      "list_micro_p": 0.0803886925795053,
+      "list_micro_r": 0.19157894736842104,
+      "list_micro_f1": 0.1132545115121344,
+      "caption_obj_recall": 0.10277616138104936,
+      "caption_metrics": {
+        "Bleu_1": 0.41379393097506706,
+        "Bleu_2": 0.1835833569670311,
+        "Bleu_3": 0.07982029913659587,
+        "Bleu_4": 0.038270925458283735,
+        "ROUGE_L": 0.2961691972887565,
+        "CIDEr": 0.05084633213391949,
+        "METEOR": 0.09559884292505426,
+        "SPICE": 0.015917861047871573,
+        "n": 982
+      },
+      "n_images_scored": 982
+    },
+    "delta_correct_minus_shuf": {
+      "mcq_acc": 0.38900203665987776,
+      "subject_acc": 0.3543788187372709,
+      "list_macro_f1": 0.19379838061250543
+    }
+  },
+  "image": {
+    "image_obj_p": 0.4459436524100475,
+    "image_obj_r": 0.3464742346361491,
+    "image_obj_f1": 0.3556337755930424,
+    "clip_image_sim": 0.6746024481815621,
+    "correct_obj_transfer": 0.47647666253614207,
+    "correct_obj_transfer_denom_mean": 1.5142503097893432,
+    "n_images": 982,
+    "evaluator": "OpenCLIP ViT-B-32 zero-shot; thr softmax>=0.08 or sim>=0.28"
+  },
+  "n_test": 982,
+  "n_run": 982
+}

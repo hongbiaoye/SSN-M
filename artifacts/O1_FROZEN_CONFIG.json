@@ -1,0 +1,42 @@
+{
+  "name": "O1_object_postprocess",
+  "status": "PROMOTED_METHOD_V1_0",
+  "frozen_at": "2026-12-06T13:50:00Z",
+  "promoted_at": "2026-12-06T13:52:00Z",
+  "decision": "O1 promoted into paper Method v1.0; C1/C2 reject; Test982 one-shot blind complete; Test982 sealed against further O1 retune",
+  "paper_package": "versions/method_v1_0_paper",
+  "pipeline": {
+    "list_source": "original_LIST_PROMPT_raw_text",
+    "steps": [
+      "parse_object_list (comma split, lowercase)",
+      "drop non-object tokens (color/action/scene fluff)",
+      "synonym canonicalize via OBJECT_SYNONYM_MAP",
+      "COCO-80 allowlist filter (coco_only=true)",
+      "preserve first-seen order",
+      "truncate to max_k=3"
+    ],
+    "coco_only": true,
+    "max_k": 3,
+    "do_not_rescan_thresholds_on_test": true
+  },
+  "code_files": [
+    "refiner_pilot/region_tokenizer_v7/po_v1_object_postprocess.py",
+    "refiner_pilot/region_tokenizer_v7/e2e_scene_image_common.py::parse_object_list"
+  ],
+  "val_selection": {
+    "split": "NSD_Subject1_Val300",
+    "best_tag": "from_baseline_list|coco_only=True|max_k=3",
+    "val_macro_f1_baseline": 0.3651470969118028,
+    "val_macro_f1_o1": 0.5581269841269841,
+    "val_delta_macro_f1": 0.19297988721518133
+  },
+  "frozen_modules_untouched": [
+    "V2-ES@200",
+    "Connector",
+    "LLaVA",
+    "S1 Subject Head",
+    "Caption path",
+    "MCQ",
+    "Retrieval"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "po_v1_o1_test982_blind_v1",
+  "created_at": "2026-12-06T13:49:53.785885+00:00",
+  "n": 982,
+  "protocol": "OBJECT_F1_EVAL_PROTOCOL.md",
+  "o1_config": {
+    "name": "O1_object_postprocess",
+    "status": "CANDIDATE_FORMAL_FROZEN_FOR_TEST982",
+    "frozen_at": "2026-12-06T13:50:00Z",
+    "decision": "O1 promote to candidate; C1/C2 caption reject; Test982 one-shot blind approved after protocol lock",
+    "pipeline": {
+      "list_source": "original_LIST_PROMPT_raw_text",
+      "steps": [
+        "parse_object_list (comma split, lowercase)",
+        "drop non-object tokens (color/action/scene fluff)",
+        "synonym canonicalize via OBJECT_SYNONYM_MAP",
+        "COCO-80 allowlist filter (coco_only=true)",
+        "preserve first-seen order",
+        "truncate to max_k=3"
+      ],
+      "coco_only": true,
+      "max_k": 3,
+      "do_not_rescan_thresholds_on_test": true
+    },
+    "code_files": [
+      "refiner_pilot/region_tokenizer_v7/po_v1_object_postprocess.py",
+      "refiner_pilot/region_tokenizer_v7/e2e_scene_image_common.py::parse_object_list"
+    ],
+    "val_selection": {
+      "split": "NSD_Subject1_Val300",
+      "best_tag": "from_baseline_list|coco_only=True|max_k=3",
+      "val_macro_f1_baseline": 0.3651470969118028,
+      "val_macro_f1_o1": 0.5581269841269841,
+      "val_delta_macro_f1": 0.19297988721518133
+    },
+    "frozen_modules_untouched": [
+      "V2-ES@200",
+      "Connector",
+      "LLaVA",
+      "S1 Subject Head",
+      "Caption path",
+      "MCQ",
+      "Retrieval"
+    ]
+  },
+  "sha256": {
+    "O1_FROZEN_CONFIG.json": "5ef4b3ce96796ec66c2c3ebe1dec59d1add9f679ea75aa5bef870ebb80bce8ff",
+    "po_v1_object_postprocess.py": "6f6bc11a21f8696fab4dfbab839747da8f024a176959d190a5cc937724cdf276",
+    "language_predictions.jsonl": "6cfa9d79f41bb63c4aea8abb2f6cc11ab0bc6278b2672115ead7858cfca8ba15",
+    "OBJECT_F1_EVAL_PROTOCOL.md": "acd0eecddec06a7b69b6dcdd21212fece79f2f214fa9644723e5fa1302ebba19"
+  },
+  "baseline": {
+    "n": 982,
+    "list_macro_p": 0.23898671762724716,
+    "list_macro_r": 0.5399015614392397,
+    "list_macro_f1": 0.3084229574121152,
+    "f1_from_macro_PR_diagnostic": 0.33131658410583253,
+    "list_micro_p": 0.20848056537102475,
+    "list_micro_r": 0.4968421052631579,
+    "list_micro_f1_standard": 0.29371499688861236,
+    "list_micro_f1_historic_dice": 0.2937149968886123
+  },
+  "o1": {
+    "n": 982,
+    "list_macro_p": 0.456551255940258,
+    "list_macro_r": 0.4999660556687033,
+    "list_macro_f1": 0.439746387353312,
+    "f1_from_macro_PR_diagnostic": 0.4772733914435615,
+    "list_micro_p": 0.43154883530854105,
+    "list_micro_r": 0.44463157894736843,
+    "list_micro_f1_standard": 0.4379925342181667,
+    "list_micro_f1_historic_dice": 0.43799253421816675
+  },
+  "delta": {
+    "list_macro_p": 0.21756453831301087,
+    "list_macro_r": -0.03993550577053645,
+    "list_macro_f1": 0.13132342994119683,
+    "list_micro_f1_standard": 0.14427753732955434
+  },
+  "bootstrap_paired_image_macro_f1": {
+    "mean_delta_macro_f1": 0.1313234299411968,
+    "ci95": [
+      0.11990277654187592,
+      0.14281984208817952
+    ],
+    "n_boot": 5000,
+    "frac_positive": 1.0
+  },
+  "reproduce_full_report_baseline_macro_f1": 0.3084229574121152,
+  "baseline_match_ok": true,
+  "unchanged_branches": {
+    "caption_CIDEr": 0.43532541645609346,
+    "caption_Bleu_1": 0.5637011179327015,
+    "mcq_acc": 0.90020366598778,
+    "retrieval_R@1": 0.10590631514787674,
+    "note": "Caption/MCQ/Retrieval taken from frozen v2_es_full metrics; O1 does not modify those predictions.",
+    "S1_subject_acc_paper": 0.587,
+    "note_s1": "58.7% is S1 Subject Head Test metric (untouched). LLaVA subject_acc in FULL_REPORT is a different probe."
+  },
+  "per_category_support_ge_20_worst5": [
+    {
+      "cat": "truck",
+      "n_gold_images": 30,
+      "recall_like_baseline": 0.7,
+      "recall_like_o1": 0.3,
+      "delta_recall_like": -0.39999999999999997,
+      "n_pred_baseline": 113,
+      "n_pred_o1": 35,
+      "prec_like_baseline": 0.18584070796460178,
+      "prec_like_o1": 0.2571428571428571
+    },
+    {
+      "cat": "traffic light",
+      "n_gold_images": 33,
+      "recall_like_baseline": 0.45454545454545453,
+      "recall_like_o1": 0.06060606060606061,
+      "delta_recall_like": -0.3939393939393939,
+      "n_pred_baseline": 29,
+      "n_pred_o1": 3,
+      "prec_like_baseline": 0.5172413793103449,
+      "prec_like_o1": 0.6666666666666666
+    },
+    {
+      "cat": "motorcycle",
+      "n_gold_images": 21,
+      "recall_like_baseline": 0.47619047619047616,
+      "recall_like_o1": 0.19047619047619047,
+      "delta_recall_like": -0.2857142857142857,
+      "n_pred_baseline": 57,
+      "n_pred_o1": 5,
+      "prec_like_baseline": 0.17543859649122806,
+      "prec_like_o1": 0.8
+    },
+    {
+      "cat": "book",
+      "n_gold_images": 37,
+      "recall_like_baseline": 0.2702702702702703,
+      "recall_like_o1": 0.02702702702702703,
+      "delta_recall_like": -0.24324324324324326,
+      "n_pred_baseline": 45,
+      "n_pred_o1": 1,
+      "prec_like_baseline": 0.2222222222222222,
+      "prec_like_o1": 1.0
+    },
+    {
+      "cat": "laptop",
+      "n_gold_images": 25,
+      "recall_like_baseline": 0.4,
+      "recall_like_o1": 0.16,
+      "delta_recall_like": -0.24000000000000002,
+      "n_pred_baseline": 14,
+      "n_pred_o1": 4,
+      "prec_like_baseline": 0.7142857142857143,
+      "prec_like_o1": 1.0
+    }
+  ],
+  "per_category_support_ge_20_best5": [
+    {
+      "cat": "dining table",
+      "n_gold_images": 74,
+      "recall_like_baseline": 0.05405405405405406,
+      "recall_like_o1": 0.5540540540540541,
+      "delta_recall_like": 0.5,
+      "n_pred_baseline": 8,
+      "n_pred_o1": 137,
+      "prec_like_baseline": 0.5,
+      "prec_like_o1": 0.29927007299270075
+    },
+    {
+      "cat": "sports ball",
+      "n_gold_images": 25,
+      "recall_like_baseline": 0.08,
+      "recall_like_o1": 0.32,
+      "delta_recall_like": 0.24,
+      "n_pred_baseline": 2,
+      "n_pred_o1": 14,
+      "prec_like_baseline": 1.0,
+      "prec_like_o1": 0.5714285714285714
+    },
+    {
+      "cat": "elephant",
+      "n_gold_images": 28,
+      "recall_like_baseline": 0.0,
+      "recall_like_o1": 0.07142857142857142,
+      "delta_recall_like": 0.07142857142857142,
+      "n_pred_baseline": 6,
+      "n_pred_o1": 5,
+      "prec_like_baseline": 0.0,
+      "prec_like_o1": 0.4
+    },
+    {
+      "cat": "skis",
+      "n_gold_images": 42,
+      "recall_like_baseline": 0.023809523809523808,
+      "recall_like_o1": 0.07142857142857142,
+      "delta_recall_like": 0.047619047619047616,
+      "n_pred_baseline": 1,
+      "n_pred_o1": 3,
+      "prec_like_baseline": 1.0,
+      "prec_like_o1": 1.0
+    },
+    {
+      "cat": "tennis racket",
+      "n_gold_images": 29,
+      "recall_like_baseline": 0.13793103448275862,
+      "recall_like_o1": 0.1724137931034483,
+      "delta_recall_like": 0.03448275862068967,
+      "n_pred_baseline": 4,
+      "n_pred_o1": 5,
+      "prec_like_baseline": 1.0,
+      "prec_like_o1": 1.0
+    }
+  ]
+}

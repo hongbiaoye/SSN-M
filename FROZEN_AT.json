@@ -1,0 +1,16 @@
+{
+  "freeze_id": "paper_method_v1_0",
+  "frozen_at": "2026-12-06T13:52:00Z",
+  "reason": "User formal promote: O1 into Method v1.0; begin paper Method lock; stop adding modules",
+  "do_not": [
+    "retune O1 on Test982",
+    "claim Caption C1/C2 or A1 as Method v1.0",
+    "include untrained OCAA as Method v1.0 result",
+    "overwrite sealed SHA256 artifacts without new version bump"
+  ],
+  "next_allowed": [
+    "organize paper text / figures from this freeze",
+    "ablation writeup Raw LIST vs O1 (already measured)",
+    "future Caption research only on independent held-out validation, not Test982 O1 retune"
+  ]
+}

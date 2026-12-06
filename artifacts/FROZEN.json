@@ -1,0 +1,18 @@
+{
+  "branch": "V2-ES-S1 Open Subject Decoding",
+  "status": "FROZEN_PROMOTED",
+  "role": "independent subject module — does not replace full V2-ES stack",
+  "checkpoint": "best.pt",
+  "step": 1800,
+  "sha256": "a8a09117c27073af23ecb1129c94acb3b1c9ccd5de0026fe78a13cd49b76c77b",
+  "test982_subject_acc": 0.5865580448065173,
+  "v2_es_llava_subject_acc": 0.5020366598778004,
+  "delta_pp": 8.45,
+  "bootstrap_ci95_pp": [5.80, 11.30],
+  "do_not": [
+    "further train S1 using test982 feedback",
+    "tune toward verbal 60% target",
+    "claim all V2-ES metrics improved"
+  ],
+  "next": "Attribute Decoding (single-module), then Relation"
+}

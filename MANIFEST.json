@@ -1,0 +1,78 @@
+{
+  "name": "Paper_Method_v1.0",
+  "status": "FROZEN_SEALED_RETAINED",
+  "promoted_at": "2026-12-06T13:52:00Z",
+  "decision": "O1 promoted into paper Method v1.0 as independent Object List Decoding inference module; Caption C1/C2 rejected; A1 rolled back; OCAA not included; Test982 sealed against further O1 retune",
+  "modules": {
+    "V2-ES@200": {
+      "status": "backbone_frozen",
+      "artifact": "runs/v2_es_full"
+    },
+    "Connector": {
+      "status": "frozen"
+    },
+    "LLaVA": {
+      "status": "frozen"
+    },
+    "MCQ": {
+      "status": "formal",
+      "test982": 0.9
+    },
+    "Caption": {
+      "status": "original_path",
+      "test982_CIDEr": 0.435
+    },
+    "Object_O1": {
+      "status": "promoted_method_v1_0",
+      "config": "COCO-80 + synonym + max_k=3 + preserve LIST order",
+      "test982_macro_f1": 0.44,
+      "baseline_macro_f1": 0.308,
+      "delta_pp": 13.1,
+      "bootstrap_ci95_pp": [
+        12.0,
+        14.3
+      ]
+    },
+    "S1_Subject": {
+      "status": "frozen_promoted",
+      "test982_acc": 0.587,
+      "llava_baseline_acc": 0.502,
+      "delta_pp": 8.5,
+      "bootstrap_ci95_pp": [
+        5.8,
+        11.3
+      ],
+      "checkpoint_sha256": "a8a09117c27073af23ecb1129c94acb3b1c9ccd5de0026fe78a13cd49b76c77b"
+    },
+    "Retrieval": {
+      "status": "original_path",
+      "test982_R@1": 0.106
+    },
+    "C1_C2_Caption": {
+      "status": "rejected"
+    },
+    "A1": {
+      "status": "rolled_back"
+    },
+    "OCAA": {
+      "status": "conditional_go_untrained_not_in_v1_0"
+    }
+  },
+  "paper_constraints": [
+    "O1 is COCO-80 category-constrained object-list decoding, not unconstrained open-vocab recognition",
+    "Primary Object F1 is image-macro mean of per-image F1; f1_from_macro_PR is diagnostic only",
+    "Test982 must not be reused to retune O1 parameters",
+    "S1 does not replace MCQ/Caption/List/Retrieval paths"
+  ],
+  "package_contents": [
+    "METHOD_V1_0_ASCII.md",
+    "RESULTS_TABLE.md",
+    "MANIFEST.json",
+    "FROZEN_AT.json",
+    "STATUS.md",
+    "SHA256SUMS.txt",
+    "artifacts/*",
+    "code_snapshot/po_v1_object_postprocess.py"
+  ],
+  "retention_path": "refiner_pilot/versions/method_v1_0_paper"
+}
