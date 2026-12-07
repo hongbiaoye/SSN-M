@@ -1,0 +1,18 @@
+{
+  "csa": "caption_only_lora",
+  "meta": {
+    "step": 2000,
+    "stage": "A",
+    "dev_ce": 1.8319765210290935
+  },
+  "lora_cfg": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bias": "none"
+  }
+}

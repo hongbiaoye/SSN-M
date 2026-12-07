@@ -1,0 +1,33 @@
+{
+  "status": "APPROVED_ONE_SHOT",
+  "method": "CSA Stage A@2000 Caption LoRA",
+  "init": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/v2_es_csa/stage_a/adapter_step2000",
+  "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: <image>\nDescribe the scene in one short sentence. ASSISTANT:",
+  "max_new": 32,
+  "decode": "greedy",
+  "refs": "/data/USER/YHB2026/NSD_VINDEX/BrainHub/data/caption/fmri_cococap.json",
+  "baseline_preds": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/v2_es_full/language_predictions.jsonl",
+  "sha256": {
+    "adapter": "b5992359d42cb4bf1e86528a304b09528c5074dd044015e915dae40f2d010535",
+    "baseline_preds": "6cfa9d79f41bb63c4aea8abb2f6cc11ab0bc6278b2672115ead7858cfca8ba15",
+    "image_ids": "fd05d3f71e0afbd2239dc57971a78af53db9ad5059c8f3d38117acdf70486056",
+    "test_ids": "3fd5b80e65d8c183999187a0fa7bffd7d7fc2136c4f1eda40ef3745a1d434c58",
+    "es200": "2d4a22cf924ce1e2559409856e5012ef741e2583228a8497a298b986811ff555",
+    "connector": "4b3f290a9393e2c13b9368ecdeac3c5dafc16a61eb6b0834680ea147f844c65c",
+    "cap_refs": "5c08d57f054a42cbe5a6dfe758a6d4b16626d235db5a2472c8d29c8fdcd165d9"
+  },
+  "expected_sha": {
+    "adapter_model.safetensors": "b5992359d42cb4bf1e86528a304b09528c5074dd044015e915dae40f2d010535",
+    "language_predictions.jsonl": "6cfa9d79f41bb63c4aea8abb2f6cc11ab0bc6278b2672115ead7858cfca8ba15",
+    "image_ids.npy": "fd05d3f71e0afbd2239dc57971a78af53db9ad5059c8f3d38117acdf70486056",
+    "test_ids.json": "3fd5b80e65d8c183999187a0fa7bffd7d7fc2136c4f1eda40ef3745a1d434c58"
+  },
+  "non_caption_branches": {
+    "MCQ": "unchanged \u2014 cite v2_es_full metrics.json (adapter disabled by design for non-caption)",
+    "O1": "unchanged \u2014 cite O1_TEST982_BLIND",
+    "S1": "unchanged \u2014 cite v2_es_s1 (no LLaVA)",
+    "R@1": "unchanged \u2014 cite v2_es_full retrieval (encoder-only)"
+  },
+  "isolation": "CSA1_ISOLATION_TEST.json pass=true; LIST/MCQ use disable_caption_adapter",
+  "created_at": "2026-12-07T04:10:44.655246+00:00"
+}

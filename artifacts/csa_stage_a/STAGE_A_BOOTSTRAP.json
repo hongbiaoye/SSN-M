@@ -1,0 +1,17 @@
+{
+  "n": 856,
+  "per_image_mean_CIDEr_step0": 0.6644744807053846,
+  "per_image_mean_CIDEr_step2000": 0.882120511789929,
+  "paired_delta_mean": 0.2176460310845443,
+  "bootstrap_B": 10000,
+  "bootstrap_mean": 0.21780807667520558,
+  "bootstrap_ci95": [
+    0.1808663602297492,
+    0.25571213440624807
+  ],
+  "frac_positive": 1.0,
+  "selection_note": "Stage A best by Dev CE; step2000 also max CIDEr among eval checkpoints",
+  "corpus_CIDEr_step0": 0.6644744807053846,
+  "corpus_CIDEr_step2000": 0.882120511789929,
+  "corpus_delta": 0.2176460310845444
+}

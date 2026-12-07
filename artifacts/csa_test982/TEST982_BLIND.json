@@ -1,0 +1,92 @@
+{
+  "status": "COMPLETE",
+  "finished_at": "2026-12-07T04:24:05.959376+00:00",
+  "seconds": 801.8175277709961,
+  "n": 982,
+  "adapter_sha256": "b5992359d42cb4bf1e86528a304b09528c5074dd044015e915dae40f2d010535",
+  "predictions_sha256": "8f12469dca275b71711ce534fb8a2364c7b97a106b8f084269860af09ae3e734",
+  "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: <image>\nDescribe the scene in one short sentence. ASSISTANT:",
+  "baseline_V2ES": {
+    "source": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/v2_es_full/metrics.json",
+    "caption_metrics": {
+      "Bleu_1": 0.5637011179327015,
+      "Bleu_2": 0.36538097281686865,
+      "Bleu_3": 0.23177975693737446,
+      "Bleu_4": 0.14705374324760995,
+      "ROUGE_L": 0.4126507753541555,
+      "CIDEr": 0.43532541645609346,
+      "METEOR": 0.1683454567923673,
+      "SPICE": 0.0859872586659963,
+      "n": 982
+    },
+    "per_image_cider_mean_recomputed": 0.43532541645609346,
+    "omit_hall": {
+      "subject_omission_rate": 0.4124236252545825,
+      "object_hallucination_rate": 0.5244399185336049,
+      "n_omit": 982,
+      "n_hall": 982
+    }
+  },
+  "CSA_StageA_2000": {
+    "caption_metrics": {
+      "Bleu_1": 0.6239870340355932,
+      "Bleu_2": 0.4365377636079645,
+      "Bleu_3": 0.29578452463274024,
+      "Bleu_4": 0.20042438194064563,
+      "ROUGE_L": 0.45756179275836534,
+      "CIDEr": 0.60924080633512,
+      "METEOR": 0.1995618728458656,
+      "SPICE": 0.1203676321148873,
+      "n": 982
+    },
+    "per_image_cider_mean_recomputed": 0.60924080633512,
+    "omit_hall": {
+      "subject_omission_rate": 0.4592668024439919,
+      "object_hallucination_rate": 0.43686354378818737,
+      "n_omit": 982,
+      "n_hall": 982
+    }
+  },
+  "delta_CSA_minus_V2ES": {
+    "CIDEr": 0.17391538987902655,
+    "Bleu_1": 0.06028591610289169,
+    "Bleu_4": 0.05337063869303568,
+    "METEOR": 0.031216416053498314,
+    "SPICE": 0.034380373448891,
+    "ROUGE_L": 0.04491101740420983,
+    "subject_omission_rate": 0.04684317718940939,
+    "object_hallucination_rate": -0.08757637474541757
+  },
+  "bootstrap_paired_CIDEr": {
+    "n": 982,
+    "paired_delta_mean": 0.17391538987902672,
+    "bootstrap_B": 10000,
+    "bootstrap_mean": 0.17413114349922945,
+    "bootstrap_ci95": [
+      0.14117135713242854,
+      0.20732697980699855
+    ],
+    "frac_positive": 0.6059063136456212,
+    "p_delta_gt_0": 1.0
+  },
+  "gates": {
+    "CIDEr_ge_0.455": true,
+    "bootstrap_ci_lower_gt_0": true,
+    "beat_baseline_0.435": true
+  },
+  "non_caption_sealed": {
+    "MCQ": 0.90020366598778,
+    "R@1": 0.10590631514787674,
+    "list_macro_f1_raw_v2es": 0.3084229574121152,
+    "note": "Not re-measured under CSA; Caption LoRA disabled for these paths by design. Isolation test previously passed."
+  },
+  "sha256_integrity": {
+    "adapter": "b5992359d42cb4bf1e86528a304b09528c5074dd044015e915dae40f2d010535",
+    "baseline_preds": "6cfa9d79f41bb63c4aea8abb2f6cc11ab0bc6278b2672115ead7858cfca8ba15",
+    "image_ids": "fd05d3f71e0afbd2239dc57971a78af53db9ad5059c8f3d38117acdf70486056",
+    "test_ids": "3fd5b80e65d8c183999187a0fa7bffd7d7fc2136c4f1eda40ef3745a1d434c58",
+    "es200": "2d4a22cf924ce1e2559409856e5012ef741e2583228a8497a298b986811ff555",
+    "connector": "4b3f290a9393e2c13b9368ecdeac3c5dafc16a61eb6b0834680ea147f844c65c",
+    "cap_refs": "5c08d57f054a42cbe5a6dfe758a6d4b16626d235db5a2472c8d29c8fdcd165d9"
+  }
+}

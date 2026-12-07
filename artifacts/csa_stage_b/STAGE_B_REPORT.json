@@ -1,0 +1,60 @@
+{
+  "stage": "B",
+  "status": "COMPLETE",
+  "config": {
+    "stage": "B",
+    "approved": "CE+KL+MultiRef CIDEr SCST; init StageA@2000; Test982 sealed",
+    "init_adapter": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/v2_es_csa/stage_a/adapter_step2000",
+    "steps": 1000,
+    "eval_every": 200,
+    "lr": 5e-05,
+    "lambda_kl": 0.1,
+    "lambda_scst": 1.0,
+    "temperature": 1.0,
+    "seed": 0,
+    "trainable_params": 8388608,
+    "split_sha_dev": "322b358e2d271ba14f5610af56aaf7c14ea626ef3598bee9f4dfc440d5ea8ddb",
+    "n_train_core": 7702,
+    "n_dev": 856,
+    "connector": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/method_v1/scene_desc_wp2/last.pt",
+    "created_at": "2026-12-07T01:58:13.139734+00:00",
+    "gates": {
+      "dev_cider_gt_stageA": 0.882120511789929,
+      "bootstrap_ci_lower_gt_0": true,
+      "no_worsen_omit_hall": true
+    }
+  },
+  "best": {
+    "step": 0,
+    "dev_cider": 0.882120511789929,
+    "dev_ce": 1.8319765210290935,
+    "path": null
+  },
+  "step0": {
+    "tag": "B_step0",
+    "n": 856,
+    "dev_ce": 1.8319765210290935,
+    "dev_kl": 0.3084556017349535,
+    "caption_metrics": {
+      "Bleu_1": 0.704529453179922,
+      "Bleu_2": 0.5249928664226956,
+      "Bleu_3": 0.3708316093496303,
+      "Bleu_4": 0.2569566120158596,
+      "ROUGE_L": 0.5132066945760434,
+      "CIDEr": 0.882120511789929,
+      "METEOR": 0.23985874154099432,
+      "SPICE": null,
+      "SPICE_note": "deferred_to_final_eval",
+      "n": 856
+    },
+    "subject_omission_rate": 0.26985981308411217,
+    "object_hallucination_rate": 0.30957943925233644,
+    "list_path_smoke_n": 20,
+    "adapter_disabled_for_list": true,
+    "with_spice": false
+  },
+  "stage_A_frozen": "/data/USER/YHB2026/NSD_VINDEX/refiner_pilot/runs/v2_es_csa/stage_a/adapter_step2000",
+  "test982": "sealed",
+  "finished_at": "2026-12-07T03:57:31.913061+00:00",
+  "seconds": 6407.520728349686
+}

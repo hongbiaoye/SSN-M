@@ -1,27 +1,18 @@
-# Method v1.0 — Paper Formal Stack (RETAINED)
+# SSN-M Release Version
 
-独立留存目录（与 `runs/` 实验输出隔离）。
+**Name:** SSN-M · CSA Stage A@2000  
+**Date:** 2026-12-07  
+**Remote:** https://github.com/hongbiaoye/SSN-M.git
 
-## 正式晋升
-- **O1** Object List Decoding → Method v1.0
-- **S1** Subject Head → 冻结晋升
-- Caption C1/C2、A1 不采用；OCAA 未纳入
+## Promoted in this release
+- Method v1.0 stack: V2-ES@200 + Connector + LLaVA + S1 + O1 + MCQ + R@1
+- **CSA Stage A Caption LoRA @ Step2000** (Test982 CIDEr 0.609)
 
-## Test982 主结果
-| 指标 | 成绩 |
-|------|-----:|
-| Object Macro-F1 (O1) | 44.0%（基线 30.8%，+13.1 pp） |
-| Subject Acc (S1) | 58.7%（LLaVA 50.2%，+8.5 pp） |
-| MCQ | 90.0% |
-| Caption CIDEr | 43.5 |
-| Retrieval R@1 | 10.6% |
+## Rejected / not included
+- CSA Stage B CE+KL+CIDEr SCST (Dev Gate FAIL)
+- C1/C2, A1, OCAA
 
-## 包内索引
-- `METHOD_V1_0_ASCII.md` — 架构
-- `RESULTS_TABLE.md` — 指标表
-- `MANIFEST.json` / `FROZEN_AT.json` / `SEAL.txt`
-- `artifacts/` — O1/S1/FULL 报告副本
-- `code_snapshot/po_v1_object_postprocess.py`
-- `paper_method_v1_0_SEALED.tar.gz` — 封存归档
-
-**禁止：** 再用 Test982 调节 O1。
+## Key hashes
+- Caption adapter `adapter_model.safetensors`: `b5992359d42cb4bf1e86528a304b09528c5074dd044015e915dae40f2d010535`
+- Test982 CSA captions jsonl: `8f12469dca275b71711ce534fb8a2364c7b97a106b8f084269860af09ae3e734`
+- Baseline V2-ES language_predictions: `6cfa9d79f41bb63c4aea8abb2f6cc11ab0bc6278b2672115ead7858cfca8ba15`

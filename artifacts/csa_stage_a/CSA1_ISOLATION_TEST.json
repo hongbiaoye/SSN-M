@@ -1,0 +1,35 @@
+{
+  "created_at_elapsed_s": 27.469241857528687,
+  "device": "cuda",
+  "lora_cfg": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bias": "none"
+  },
+  "trainable_params": 8388608,
+  "maxdiff": {
+    "dis1_vs_base": 0.0,
+    "en0_vs_base": 0.0,
+    "en1_vs_base": 1.4375,
+    "dis2_vs_base": 0.0,
+    "reload_en_vs_en1": 0.21875,
+    "reload_en_cosine_vs_en1": 0.9995065927505493,
+    "reload_dis_vs_base": 0.0
+  },
+  "checks": {
+    "disable_matches_base_before_perturb": true,
+    "enable_unperturbed_near_base": true,
+    "enable_after_perturb_differs": true,
+    "disable_after_perturb_matches_base": true,
+    "reload_enable_cosine_vs_perturbed": true,
+    "reload_disable_matches_base": true,
+    "trainable_params_positive": true
+  },
+  "pass": true,
+  "note": "No training; Test982 unused; adapter isolation only"
+}
