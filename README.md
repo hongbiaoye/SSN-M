@@ -1,49 +1,79 @@
 # SSN-M
 
-**Semantic Structured Neural Mapping** — Neural Evidence-Grounded Structured Visual Semantic Decoding.
+**Semantic Structured Neural Mapping** — full **evaluated** stack code + weights (except LLaVA 13GB and fMRI caches).
 
-This repository freezes the **evaluated release** after CSA Stage A Test982 blind eval.
+## Method (Test982)
 
-## Official Test982 (n=982)
+| Branch | Module | Score |
+|--------|--------|------:|
+| Retrieval | V2-ES@200 cosine | R@1 **10.6%** |
+| MCQ | LLaVA (Caption LoRA **OFF**) | **90.0%** |
+| Subject | **S1** head | **58.7%** |
+| Objects | LIST → **O1** (`max_k=3`) | Macro-F1 **44.0%** |
+| Caption | LLaVA + **CSA Stage A@2000** LoRA **ON** | CIDEr **60.9** |
 
-| Module | Metric | Score | Notes |
-|--------|--------|------:|-------|
-| MCQ | Acc | **90.0%** | Method v1.0 sealed; Caption LoRA off |
-| Caption (**CSA Stage A@2000**) | CIDEr | **60.9** | was 43.5; Δ+17.4, 95% CI [+14.1, +20.7] |
-| Object **O1** | Macro-F1 | **44.0%** | +13.1 pp vs raw LIST 30.8% |
-| **S1** Subject | Acc | **58.7%** | +8.5 pp vs LLaVA 50.2% |
-| Retrieval | R@1 | **10.6%** | encoder-only; unchanged |
+See `METHOD_E2E_ASCII.md` for the full end-to-end diagram.
 
-## Stack (precise names)
+## Repository layout
 
 ```
-fMRI → V2-ES@200 (frozen) → Connector (frozen) → LLaVA (frozen)
-         ├─ Retrieval R@1
-         ├─ S1 Subject Head
-         ├─ MCQ          (LoRA OFF)
-         ├─ Object LIST → O1 post-hoc
-         └─ Caption      (CSA Stage A LoRA ON @ Step2000)
+code/
+  region_tokenizer_v7/   # V2-ES loaders, CSA, O1, S1, full eval, remi_llava, …
+  region_tokenizer_v6/   # grouping / tokenizer helpers
+  src/model/             # mm_utils, multimodal projector builder
+  ssnm_paths.py          # ROOT resolver (SSNM_ROOT or auto)
+refiner_pilot/
+  runs/encoder_open_align/ES_seed0/step200.pt
+  runs/method_v1/checkpoints/{stable_c_v0,open_fixed_v0}.pt
+  runs/method_v1/scene_desc_wp2/last.pt
+  runs/v2_es_s1/best.pt
+  runs/v2_es_csa/stage_a/adapter_step2000/
+  runs/v2_es_full/{metrics,test_ids,language_predictions}
+  geometry_s1.npz
+  cache_s1_test/         # YOU place fmri.npy here
+mllm/llava-v1.5-7b.POINTER
+BrainHub/data/caption/fmri_cococap.json
+scripts/                 # runnable entrypoints
+artifacts/               # sealed reports
 ```
 
-- **V2-ES@200** = frozen backbone (not “BrainXS or V2-ES — pick one”).
-- **CSA Stage B** (CIDEr SCST) = tried, Dev Gate FAIL → **not included**.
+## Setup
 
-## Index
+```bash
+git clone git@github.com:hongbiaoye/SSN-M.git
+cd SSN-M
+pip install -r requirements.txt
 
-| Path | Content |
-|------|---------|
-| `METHOD_E2E_ASCII.md` | **Full end-to-end ASCII** (this release) |
-| `METHOD_V1_0_ASCII.md` | Pre-CSA Method v1.0 ASCII |
-| `RESULTS_TABLE.md` | Metrics tables |
-| `code_snapshot/csa/` | CSA train / blind-eval code |
-| `weights/csa_stage_a_adapter_step2000/` | Caption LoRA weights (SHA in PROTOCOL) |
-| `artifacts/csa_test982/` | Blind report + predictions |
-| `artifacts/csa_stage_a/` | Stage A Dev/Val + bootstrap |
-| `artifacts/` | O1 / S1 / FULL_REPORT copies |
-| `paper_method_v1_0_SEALED.tar.gz` | Earlier Method v1.0 seal archive |
+# 1) LLaVA weights (~13GB) → mllm/llava-v1.5-7b/
+# 2) Test982 fMRI cache → refiner_pilot/cache_s1_test/{fmri,target,image_ids}.npy
 
-## Hard rules
+source scripts/env.sh
+```
 
-1. Do **not** retune O1 / S1 / CSA on Test982.
-2. Caption Adapter must stay **disabled** for MCQ / LIST.
-3. Large frozen weights (V2-ES, LLaVA, Connector, fMRI caches) are **not** in this repo — use local paths / POINTER files.
+`SSNM_ROOT` is auto-detected from this repo; override with `export SSNM_ROOT=/path/to/SSN-M` if needed.
+
+## Entrypoints
+
+```bash
+# Caption-only Test982 blind (CSA Stage A@2000)
+bash scripts/run_caption_blind.sh
+
+# O1 offline object blind (uses sealed language_predictions.jsonl)
+bash scripts/run_o1_blind.sh
+
+# Full V2-ES eval (MCQ + LIST + Caption + Retrieval) — long GPU job
+bash scripts/run_v2es_full_eval.sh
+
+# CSA Stage A train replay (needs cache_s1_full + semantic bank)
+python3 code/region_tokenizer_v7/csa_stage_a_train.py --steps 2000
+```
+
+## Isolation rule
+
+- Caption path → enable CSA LoRA  
+- MCQ / LIST → disable CSA LoRA  
+- S1 / Retrieval → no Caption LoRA  
+
+## Not in this release
+
+CSA Stage B (SCST Dev Gate FAIL) · C1/C2 · A1 · OCAA

@@ -2,7 +2,7 @@
 
 | Item | Status |
 |------|--------|
-| Method v1.0 (O1/S1/MCQ/R@1) | FROZEN |
-| CSA Stage A@2000 | FROZEN · Test982 Gate **PASS** |
-| CSA Stage B | REJECTED |
-| GitHub | https://github.com/hongbiaoye/SSN-M.git |
+| Code package | **FULL E2E** (this commit) |
+| CSA Stage A@2000 Test982 | PASS · CIDEr 0.609 |
+| Large weights via Git LFS | ES / Connector / S1 / CSA |
+| LLaVA / fMRI caches | external · see POINTER / cache README |

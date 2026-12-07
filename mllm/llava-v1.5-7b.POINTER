@@ -1,0 +1,6 @@
+{
+  "expected_local_path": "mllm/llava-v1.5-7b",
+  "source_on_build_machine": "/data/USER/YHB2026/NSD_VINDEX/mllm/llava-v1.5-7b",
+  "note": "HuggingFace liuhaotian/llava-v1.5-7b (~13GB). Not shipped in git.",
+  "required_files": ["config.json", "tokenizer.model", "pytorch_model-*.bin", "mm_projector.bin"]
+}
